@@ -1,0 +1,511 @@
+g,task_id,n_tests_file,n_total_label,cause,test_i,secs,exc
+DeepSeek,LCB/abc321_e,8,8,exit,0.0,0.02,ValueError: negative shift count
+DeepSeek,LCB/arc186_d,44,44,timeout,19.0,8.03,
+DeepSeek,LCB/abc323_d,15,15,timeout,0.0,8.06,
+DeepSeek,LCB/abc363_f,31,31,timeout,3.0,8.04,
+DeepSeek,LCB/arc196_d,42,42,exit,1.0,0.02,KeyError: 1
+DeepSeek,LCB/abc340_c,11,11,timeout,4.0,8.04,
+DeepSeek,LCB/abc366_f,27,27,timeout,4.0,8.04,
+DeepSeek,LCB/abc373_e,27,27,timeout,2.0,8.04,
+DeepSeek,LCB/abc370_g,29,29,timeout,3.0,8.76,
+DeepSeek,LCB/abc366_e,21,21,timeout,8.0,8.04,
+DeepSeek,LCB/arc192_d,43,43,exit,0.0,0.02,NameError: name 'k' is not defined
+DeepSeek,LCB/abc337_e,13,13,exit,0.0,0.01,ValueError: invalid literal for int() with base 10: '3 1\n'
+DeepSeek,LCB/abc384_e,43,43,timeout,0.0,8.04,
+DeepSeek,LCB/abc369_e,28,28,timeout,3.0,8.02,
+DeepSeek,LCB/abc375_f,29,29,timeout,2.0,8.01,
+DeepSeek,LCB/abc356_e,23,23,timeout,3.0,8.04,
+DeepSeek,LCB/abc336_d,15,15,timeout,3.0,8.04,
+DeepSeek,LCB/abc390_d,43,43,timeout,3.0,8.09,
+DeepSeek,LCB/abc301_e,15,15,timeout,2.0,8.06,
+DeepSeek,LCB/abc327_e,15,15,exit,0.0,0.01,UnboundLocalError: cannot access local variable 'current' where it is not associated with a value
+DeepSeek,LCB/arc183_c,22,22,exit,0.0,0.02,UnboundLocalError: cannot access local variable 'len_interval' where it is not associated with a value
+DeepSeek,LCB/1883_C,13,13,exit,1.0,0.01,IndexError: list index out of range
+DeepSeek,LCB/abc369_g,27,27,exit,0.0,0.02,IndexError: list index out of range
+DeepSeek,LCB/abc341_c,14,14,timeout,5.0,8.04,
+DeepSeek,LCB/abc319_e,13,13,timeout,4.0,8.0,
+DeepSeek,LCB/abc392_g,43,43,timeout,3.0,8.04,
+DeepSeek,LCB/arc190_c,42,42,timeout,9.0,8.04,
+DeepSeek,LCB/abc370_f,28,28,timeout,3.0,8.04,
+DeepSeek,LCB/abc323_e,15,15,timeout,2.0,8.04,
+DeepSeek,LCB/arc188_a,43,43,timeout,1.0,8.04,
+DeepSeek,LCB/abc371_g,28,28,timeout,3.0,8.04,
+DeepSeek,LCB/arc183_a,29,29,exit,4.0,0.01,OverflowError: math range error
+DeepSeek,LCB/abc396_f,43,43,timeout,4.0,8.03,
+DeepSeek,LCB/abc372_f,28,28,timeout,3.0,8.04,
+DeepSeek,LCB/abc378_f,43,43,timeout,0.0,8.04,
+DeepSeek,LCB/abc374_g,43,43,exit,0.0,0.02,"KeyError: ('D', 'E')"
+DeepSeek,LCB/abc388_f,43,43,timeout,13.0,8.04,
+DeepSeek,LCB/abc379_e,42,42,timeout,20.0,8.04,
+DeepSeek,LCB/abc364_f,31,31,timeout,4.0,8.05,
+DeepSeek,LCB/abc393_f,42,42,exit,0.0,0.02,KeyError: 5
+DeepSeek,LCB/arc183_d,29,29,timeout,4.0,8.04,
+DeepSeek,LCB/abc368_e,21,21,timeout,5.0,8.05,
+DeepSeek,LCB/abc355_e,26,26,exit,0.0,0.02,ValueError: invalid literal for int() with base 10: '31 41 59 26 53 58 97 93\n'
+DeepSeek,LCB/abc372_g,27,27,timeout,2.0,8.04,
+DeepSeek,LCB/abc372_e,27,27,exit,0.0,0.02,NameError: name 'parent' is not defined. Did you mean: 'print'?
+DeepSeek,LCB/arc182_e,28,28,timeout,4.0,8.04,
+DeepSeek,LCB/arc182_c,28,28,exit,6.0,0.02,MemoryError
+DeepSeek,LCB/arc194_d,42,42,timeout,4.0,8.04,
+DeepSeek,LCB/abc390_g,43,43,timeout,2.0,8.04,
+Llama,LCB/abc373_c,20,20,timeout,2.0,8.04,
+Llama,LCB/abc351_c,27,27,exit,0.0,0.02,ValueError: invalid literal for int() with base 10: '2 1 1 3 5 3 3'
+Llama,LCB/abc313_b,15,15,exit,3.0,0.02,RuntimeError: dictionary changed size during iteration
+Llama,LCB/abc391_f,43,43,timeout,3.0,8.05,
+Llama,LCB/abc351_d,27,27,timeout,2.0,8.02,
+Llama,LCB/abc329_c,15,15,timeout,3.0,8.04,
+Llama,LCB/abc321_d,15,15,timeout,5.0,8.01,
+Llama,LCB/abc351_f,11,11,timeout,2.0,8.04,
+Llama,LCB/abc321_e,8,8,timeout,0.0,8.03,
+Llama,LCB/abc357_e,23,23,exit,0.0,0.02,ValueError: invalid literal for int() with base 10: '2 1 1 4'
+Llama,LCB/abc384_c,43,43,exit,0.0,0.01,NameError: name 'A' is not defined. Did you mean: 'a'?
+Llama,LCB/abc323_d,15,15,exit,7.0,0.1,ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase 
+Llama,LCB/abc329_d,15,15,exit,0.0,0.02,NameError: name 'A_i' is not defined
+Llama,LCB/abc363_f,31,31,timeout,1.0,8.04,
+Llama,LCB/abc388_c,43,43,timeout,4.0,8.04,
+Llama,LCB/abc385_b,43,43,exit,5.0,0.01,IndexError: list index out of range
+Llama,LCB/abc313_a,15,15,exit,3.0,0.01,ValueError: max() iterable argument is empty
+Llama,LCB/abc354_e,22,22,exit,0.0,0.01,IndexError: list index out of range
+Llama,LCB/abc388_a,42,42,exit,0.0,0.01,SyntaxError: invalid syntax
+Llama,LCB/abc364_b,21,21,exit,0.0,0.01,IndexError: list index out of range
+Llama,LCB/abc391_g,43,43,exit,6.0,0.02,IndexError: list index out of range
+Llama,LCB/abc338_f,15,15,exit,0.0,0.02,IndexError: list index out of range
+Llama,LCB/abc379_f,42,42,timeout,5.0,8.0,
+Llama,LCB/abc361_f,30,30,timeout,1.0,8.01,
+Llama,LCB/abc378_c,42,42,timeout,5.0,8.04,
+Llama,LCB/abc358_e,22,22,exit,0.0,0.01,IndexError: list index out of range
+Llama,LCB/arc196_d,42,42,exit,1.0,0.02,IndexError: list assignment index out of range
+Llama,LCB/abc310_f,14,14,exit,0.0,0.02,IndexError: list index out of range
+Llama,LCB/abc350_b,20,20,exit,0.0,0.01,ValueError: invalid literal for int() with base 10: '2 9 18 27 18 9'
+Llama,LCB/abc315_d,15,15,timeout,0.0,8.01,
+Llama,LCB/arc186_b,42,42,timeout,2.0,8.04,
+Llama,LCB/abc373_e,27,27,timeout,2.0,8.04,
+Llama,LCB/abc359_e,31,31,timeout,1.0,8.04,
+Llama,LCB/abc397_d,43,43,timeout,4.0,8.02,
+Llama,LCB/abc371_d,20,20,timeout,2.0,8.0,
+Llama,LCB/abc335_c,13,13,exit,0.0,0.01,ValueError: invalid literal for int() with base 10: 'U'
+Llama,LCB/arc184_d,42,42,exit,0.0,0.01,IndexError: list index out of range
+Llama,LCB/abc370_c,21,21,timeout,2.0,8.07,
+Llama,LCB/abc386_f,43,43,exit,0.0,0.02,"ValueError: not enough values to unpack (expected 3, got 1)"
+Llama,LCB/abc330_e,13,13,timeout,3.0,8.0,
+Llama,LCB/abc343_b,15,15,exit,0.0,0.01,SyntaxError: '(' was never closed
+Llama,LCB/abc389_g,43,43,timeout,3.0,8.04,
+Llama,LCB/abc377_g,40,40,exit,0.0,0.02,EOFError: EOF when reading a line
+Llama,LCB/abc307_b,15,15,exit,1.0,0.01,EOFError: EOF when reading a line
+Llama,LCB/abc318_d,15,15,exit,0.0,0.01,IndexError: list index out of range
+Llama,LCB/arc194_c,43,43,exit,0.0,0.02,IndexError: list index out of range
+Llama,LCB/abc370_g,29,29,timeout,3.0,8.04,
+Llama,LCB/abc365_e,22,22,timeout,2.0,8.04,
+Llama,LCB/abc366_e,21,21,timeout,3.0,8.41,
+Llama,LCB/abc328_e,15,15,exit,1.0,0.02,IndexError: list index out of range
+Llama,LCB/abc383_d,42,42,timeout,1.0,8.04,
+Llama,LCB/arc192_d,43,43,exit,0.0,0.02,NameError: name 'f' is not defined
+Llama,LCB/abc342_d,14,14,timeout,4.0,8.04,
+Llama,LCB/abc369_b,20,20,exit,0.0,0.02,ValueError: invalid literal for int() with base 10: 'L'
+Llama,LCB/abc376_f,37,37,exit,0.0,0.02,KeyError: 0
+Llama,LCB/abc367_g,21,21,exit,0.0,0.02,TypeError: reduce() of empty iterable with no initial value
+Llama,LCB/abc337_e,13,13,exit,0.0,0.02,ValueError: invalid literal for int() with base 10: '3 1'
+Llama,LCB/abc395_f,44,44,exit,0.0,0.01,IndexError: list index out of range
+Llama,LCB/abc370_e,28,28,exit,1.0,0.01,ZeroDivisionError: integer modulo by zero
+Llama,LCB/arc181_a,19,19,timeout,1.0,8.04,
+Llama,LCB/abc362_c,31,31,exit,1.0,0.01,EOFError: EOF when reading a line
+Llama,LCB/abc344_c,21,21,exit,0.0,0.01,"ValueError: not enough values to unpack (expected 4, got 1)"
+Llama,LCB/abc332_d,16,16,exit,0.0,0.02,SyntaxError: '{' was never closed
+Llama,LCB/arc190_d,43,43,exit,2.0,0.01,IndexError: list index out of range
+Llama,LCB/abc321_c,15,15,timeout,4.0,8.04,
+Llama,LCB/abc307_e,15,15,timeout,2.0,8.33,
+Llama,LCB/abc375_f,29,29,exit,0.0,0.02,ValueError: invalid literal for int() with base 10: '2 1 3'
+Llama,LCB/abc331_c,15,15,timeout,4.0,8.04,
+Llama,LCB/abc356_e,23,23,timeout,3.0,8.02,
+Llama,LCB/abc349_c,28,28,exit,0.0,0.02,SyntaxError: invalid syntax
+Llama,LCB/abc360_e,23,23,exit,0.0,0.01,SyntaxError: invalid syntax
+Llama,LCB/arc191_a,43,43,exit,0.0,0.02,IndexError: string index out of range
+Llama,LCB/abc336_d,15,15,exit,0.0,0.02,IndexError: tuple index out of range
+Llama,LCB/abc383_e,42,42,exit,0.0,0.01,TypeError: 'map' object is not subscriptable
+Llama,LCB/abc382_f,43,43,timeout,0.0,8.03,
+Llama,LCB/abc322_c,14,14,exit,0.0,0.01,NameError: name 'bisect' is not defined. Did you forget to import 'bisect'?
+Llama,LCB/abc353_d,22,22,timeout,2.0,8.04,
+Llama,LCB/abc363_e,30,30,timeout,3.0,8.04,
+Llama,LCB/abc396_g,36,36,exit,0.0,0.01,IndexError: list index out of range
+Llama,LCB/abc367_e,28,28,timeout,2.0,8.04,
+Llama,LCB/abc375_c,36,36,exit,0.0,0.02,IndexError: list index out of range
+Llama,LCB/abc346_c,22,22,timeout,4.0,8.04,
+Llama,LCB/abc360_b,23,23,exit,0.0,0.02,IndexError: list index out of range
+Llama,LCB/abc344_d,28,28,exit,0.0,0.02,ValueError: invalid literal for int() with base 10: '3 ab abc abcd'
+Llama,LCB/arc190_a,44,44,exit,0.0,0.01,NameError: name 'i' is not defined. Did you mean: 'id'?
+Llama,LCB/abc370_b,16,16,exit,0.0,0.01,TypeError: 'int' object is not subscriptable
+Llama,LCB/abc303_c,14,14,exit,0.0,0.02,ValueError: invalid literal for int() with base 10: '-1 -1'
+Llama,LCB/abc343_e,14,14,timeout,0.0,8.04,
+Llama,LCB/abc332_b,14,14,exit,0.0,0.01,ValueError: too many values to unpack (expected 2)
+Llama,LCB/abc394_g,41,41,exit,0.0,0.01,IndexError: list index out of range
+Llama,LCB/abc315_e,15,15,exit,0.0,0.02,ValueError: invalid literal for int() with base 10: '3 2 3 4'
+Llama,LCB/abc330_d,15,15,timeout,7.0,8.04,
+Llama,LCB/abc312_e,15,15,timeout,5.0,8.04,
+Llama,LCB/abc306_d,15,15,exit,0.0,0.02,TypeError: cannot unpack non-iterable int object
+Llama,LCB/arc192_a,43,43,timeout,0.0,8.04,
+Llama,LCB/abc338_c,16,16,exit,0.0,0.02,IndexError: list index out of range
+Llama,LCB/abc353_c,22,22,timeout,2.0,8.04,
+Llama,LCB/abc358_d,23,23,exit,1.0,0.02,IndexError: list index out of range
+Llama,LCB/arc181_d,27,27,timeout,2.0,8.04,
+Llama,LCB/abc396_e,43,43,timeout,8.0,8.29,
+Llama,LCB/abc353_b,15,15,timeout,0.0,8.04,
+Llama,LCB/abc394_f,43,43,exit,0.0,0.02,IndexError: list index out of range
+Llama,LCB/abc327_e,15,15,exit,0.0,0.02,SyntaxError: '(' was never closed
+Llama,LCB/abc342_e,15,15,timeout,1.0,8.2,
+Llama,LCB/abc372_d,28,28,timeout,4.0,8.04,
+Llama,LCB/abc380_e,41,41,timeout,5.0,8.01,
+Llama,LCB/abc355_d,22,22,timeout,3.0,8.04,
+Llama,LCB/arc191_c,2,2,timeout,0.0,8.01,
+Llama,LCB/1883_C,13,13,exit,0.0,0.02,IndexError: list index out of range
+Llama,LCB/abc306_b,14,14,exit,0.0,0.01,ValueError: invalid literal for int() with base 10: '1 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Llama,LCB/abc330_c,15,15,timeout,1.0,8.0,
+Llama,LCB/abc380_g,43,43,exit,0.0,0.02,RecursionError: maximum recursion depth exceeded
+Llama,LCB/abc340_e,15,15,timeout,1.0,8.04,
+Llama,LCB/abc363_d,20,20,timeout,2.0,8.04,
+Llama,LCB/abc380_d,43,43,timeout,3.0,8.05,
+Llama,LCB/abc400_c,43,43,timeout,9.0,8.01,
+Llama,LCB/abc395_c,43,43,timeout,3.0,8.17,
+Llama,LCB/abc372_c,17,17,timeout,3.0,8.0,
+Llama,LCB/abc302_f,16,16,exit,0.0,0.02,IndexError: list index out of range
+Llama,LCB/abc374_e,44,44,timeout,3.0,8.06,
+Llama,LCB/arc185_d,42,42,exit,1.0,0.02,MemoryError
+Llama,LCB/abc375_g,45,45,exit,0.0,0.02,IndexError: list assignment index out of range
+Llama,LCB/abc331_e,15,15,timeout,4.0,8.04,
+Llama,LCB/abc369_g,27,27,exit,0.0,0.01,ValueError: invalid literal for int() with base 10: '1 2 3'
+Llama,LCB/abc356_d,31,31,timeout,2.0,8.03,
+Llama,LCB/abc314_c,14,14,exit,0.0,0.01,IndexError: string index out of range
+Llama,LCB/abc350_d,28,28,timeout,4.0,8.04,
+Llama,LCB/abc367_d,28,28,timeout,3.0,8.04,
+Llama,LCB/abc391_d,42,42,exit,0.0,0.01,IndexError: list index out of range
+Llama,LCB/abc386_c,46,46,exit,0.0,0.01,"ValueError: not enough values to unpack (expected 3, got 1)"
+Llama,LCB/abc377_e,50,50,timeout,1.0,8.04,
+Llama,LCB/abc386_d,44,44,exit,0.0,0.02,ValueError: invalid literal for int() with base 10: 'B'
+Llama,LCB/abc377_d,32,32,timeout,3.0,8.03,
+Llama,LCB/abc376_e,38,38,timeout,8.0,8.03,
+Llama,LCB/abc350_e,23,23,exit,0.0,0.02,RecursionError: maximum recursion depth exceeded
+Llama,LCB/abc371_f,28,28,timeout,2.0,8.04,
+Llama,LCB/abc398_a,42,42,exit,0.0,0.01,SyntaxError: invalid syntax
+Llama,LCB/abc308_b,12,12,exit,0.0,0.01,ValueError: invalid literal for int() with base 10: 'blue'
+Llama,LCB/abc379_g,43,43,timeout,5.0,8.04,
+Llama,LCB/abc378_e,42,42,none,,,
+Llama,LCB/abc306_c,15,15,timeout,7.0,8.01,
+Llama,LCB/abc368_c,21,21,timeout,1.0,8.04,
+Llama,LCB/abc370_d,21,21,timeout,4.0,8.01,
+Llama,LCB/abc392_d,42,42,timeout,4.0,8.04,
+Llama,LCB/abc398_d,43,43,exit,0.0,0.02,ValueError: too many values to unpack (expected 2)
+Llama,LCB/abc341_d,15,15,timeout,2.0,8.04,
+Llama,LCB/abc308_e,15,15,exit,0.0,0.02,ValueError: min() iterable argument is empty
+Llama,LCB/abc366_b,20,20,exit,0.0,0.01,ValueError: max() iterable argument is empty
+Llama,LCB/abc379_c,42,42,timeout,0.0,8.0,
+Llama,LCB/abc336_c,13,13,timeout,2.0,8.04,
+Llama,LCB/abc319_e,13,13,timeout,1.0,8.04,
+Llama,LCB/abc341_f,15,15,exit,0.0,0.02,ValueError: too many values to unpack (expected 2)
+Llama,LCB/abc325_a,11,11,exit,0.0,0.01,EOFError: EOF when reading a line
+Llama,LCB/abc392_g,43,43,timeout,3.0,8.04,
+Llama,LCB/abc377_c,35,35,timeout,1.0,8.75,
+Llama,LCB/arc190_c,42,42,exit,0.0,0.01,NameError: name 'prod' is not defined
+Llama,LCB/abc367_c,21,21,exit,0.0,0.01,SyntaxError: iterable unpacking cannot be used in comprehension
+Llama,LCB/abc390_f,43,43,exit,0.0,0.02,IndexError: list index out of range
+Llama,LCB/abc324_d,15,15,timeout,2.0,8.04,
+Llama,LCB/arc192_e,43,43,timeout,4.0,8.36,
+Llama,LCB/abc305_d,14,14,exit,0.0,0.01,IndexError: list index out of range
+Llama,LCB/abc370_f,28,28,timeout,3.0,8.04,
+Llama,LCB/abc323_e,15,15,exit,2.0,0.02,RecursionError: maximum recursion depth exceeded
+Llama,LCB/abc301_b,10,10,exit,0.0,0.02,IndexError: list index out of range
+Llama,LCB/abc334_d,15,15,timeout,3.0,8.03,
+Llama,LCB/abc325_c,16,16,exit,4.0,0.02,RecursionError: maximum recursion depth exceeded
+Llama,LCB/abc353_e,27,27,exit,0.0,0.01,EOFError: EOF when reading a line
+Llama,LCB/abc389_e,42,42,exit,2.0,0.01,MemoryError
+Llama,LCB/abc393_e,43,43,timeout,6.0,8.04,
+Llama,LCB/abc368_g,27,27,timeout,2.0,8.0,
+Llama,LCB/abc371_g,28,28,timeout,0.0,8.01,
+Llama,LCB/abc320_e,15,15,timeout,3.0,8.13,
+Llama,LCB/arc182_d,28,28,timeout,2.0,8.08,
+Llama,LCB/abc382_g,2,2,timeout,0.0,8.04,
+Llama,LCB/abc362_a,16,16,exit,0.0,0.01,"ValueError: not enough values to unpack (expected 4, got 3)"
+Llama,LCB/arc189_c,44,44,timeout,2.0,8.08,
+Llama,LCB/abc349_d,23,23,timeout,4.0,8.01,
+Llama,LCB/abc367_f,27,27,timeout,2.0,8.0,
+Llama,LCB/abc311_c,15,15,exit,0.0,0.02,ValueError: invalid literal for int() with base 10: '6 7 2 1 3 4 5'
+Llama,LCB/arc183_a,29,29,timeout,4.0,8.05,
+Llama,LCB/abc396_f,43,43,timeout,4.0,8.04,
+Llama,LCB/abc350_c,3,3,timeout,0.0,8.01,
+Llama,LCB/abc372_f,28,28,timeout,3.0,8.04,
+Llama,LCB/abc307_c,16,16,exit,0.0,0.02,IndexError: list index out of range
+Llama,LCB/abc306_e,13,13,timeout,4.0,8.0,
+Llama,LCB/abc304_d,14,14,exit,0.0,0.01,IndexError: list index out of range
+Llama,LCB/abc376_c,30,30,exit,0.0,0.01,IndexError: list index out of range
+Llama,LCB/arc184_c,42,42,timeout,0.0,8.04,
+Llama,LCB/abc390_c,43,43,timeout,4.0,8.04,
+Llama,LCB/abc314_f,14,14,exit,0.0,0.01,ValueError: list.remove(x): x not in list
+Llama,LCB/abc338_d,15,15,exit,2.0,0.02,IndexError: list index out of range
+Llama,LCB/abc388_f,43,43,exit,3.0,0.01,MemoryError
+Llama,LCB/abc379_e,42,42,exit,20.0,0.16,ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_st
+Llama,LCB/abc330_b,14,14,timeout,2.0,8.02,
+Llama,LCB/abc364_f,31,31,exit,0.0,0.02,ValueError: too many values to unpack (expected 2)
+Llama,LCB/abc352_b,22,22,exit,0.0,0.01,SyntaxError: '(' was never closed
+Llama,LCB/arc183_b,26,26,timeout,3.0,8.04,
+Llama,LCB/abc352_e,28,28,exit,0.0,0.02,IndexError: list index out of range
+Llama,LCB/abc371_e,20,20,timeout,2.0,8.02,
+Llama,LCB/abc382_d,41,41,timeout,8.0,8.04,
+Llama,LCB/abc347_a,15,15,exit,0.0,0.02,SyntaxError: '(' was never closed
+Llama,LCB/abc393_f,42,42,timeout,17.0,8.0,
+Llama,LCB/abc334_e,15,15,exit,3.0,0.04,RecursionError: maximum recursion depth exceeded
+Llama,LCB/arc183_d,29,29,exit,0.0,0.02,"ValueError: not enough values to unpack (expected 2, got 0)"
+Llama,LCB/abc310_b,15,15,exit,0.0,0.01,ValueError: too many values to unpack (expected 2)
+Llama,LCB/arc185_e,43,43,exit,0.0,0.02,IndexError: list index out of range
+Llama,LCB/abc389_d,43,43,timeout,4.0,8.01,
+Llama,LCB/abc357_d,23,23,timeout,2.0,8.57,
+Llama,LCB/abc325_e,15,15,timeout,0.0,8.07,
+Llama,LCB/abc348_e,23,23,exit,0.0,0.02,IndexError: list index out of range
+Llama,LCB/abc387_c,43,43,timeout,2.0,8.04,
+Llama,LCB/abc339_d,15,15,exit,0.0,0.02,NameError: name 'player2' is not defined. Did you mean: 'player1'?
+Llama,LCB/abc392_c,42,42,exit,0.0,0.02,IndexError: list assignment index out of range
+Llama,LCB/abc400_g,6,6,exit,1.0,0.02,ValueError: too many values to unpack (expected 2)
+Llama,LCB/abc396_d,43,43,exit,0.0,0.02,TypeError: 'int' object is not subscriptable
+Llama,LCB/abc364_d,21,21,timeout,3.0,8.04,
+Llama,LCB/abc314_b,14,14,exit,0.0,0.02,ValueError: invalid literal for int() with base 10: '7 19 20'
+Llama,LCB/abc309_e,14,14,exit,0.0,0.02,ValueError: invalid literal for int() with base 10: '1 2 1 3 3 3'
+Llama,LCB/abc318_e,14,14,timeout,5.0,8.01,
+Llama,LCB/abc388_g,42,42,exit,0.0,0.02,IndexError: list index out of range
+Llama,LCB/abc328_b,15,15,exit,0.0,0.02,ValueError: invalid literal for int() with base 10: '31 29 31 30 31 30 31 31 30 31 30 31'
+Llama,LCB/abc351_e,22,22,timeout,2.0,8.04,
+Llama,LCB/abc355_e,26,26,exit,0.0,0.02,NameError: name 'j' is not defined
+Llama,LCB/abc385_d,42,42,exit,0.0,0.02,ValueError: too many values to unpack (expected 2)
+Llama,LCB/abc375_d,34,34,timeout,4.0,8.04,
+Llama,LCB/abc343_d,15,15,timeout,3.0,8.04,
+Llama,LCB/abc376_g,39,39,exit,0.0,0.02,IndexError: list index out of range
+Llama,LCB/abc366_d,20,20,exit,0.0,0.02,EOFError: EOF when reading a line
+Llama,LCB/abc333_c,15,15,exit,0.0,0.01,TypeError: object of type 'int' has no len()
+Llama,LCB/abc312_f,15,15,exit,0.0,0.02,IndexError: list index out of range
+Llama,LCB/abc355_c,28,28,exit,0.0,0.02,ValueError: invalid literal for int() with base 10: '5 1 8 9 7'
+Llama,LCB/abc371_b,16,16,exit,0.0,0.01,EOFError: EOF when reading a line
+Llama,LCB/abc333_b,15,15,exit,0.0,0.01,"ValueError: not enough values to unpack (expected 2, got 1)"
+Llama,LCB/abc372_g,27,27,exit,0.0,0.02,IndexError: list index out of range
+Llama,LCB/abc400_e,5,5,timeout,0.0,8.04,
+Llama,LCB/abc314_e,15,15,exit,0.0,0.02,ValueError: too many values to unpack (expected 2)
+Llama,LCB/abc347_e,22,22,exit,0.0,0.02,ValueError: invalid literal for int() with base 10: '1 3 3 2'
+Llama,LCB/abc372_e,27,27,timeout,5.0,8.0,
+Llama,LCB/abc360_d,22,22,timeout,2.0,8.04,
+Llama,LCB/abc314_d,14,14,timeout,4.0,8.0,
+Llama,LCB/arc182_e,28,28,timeout,4.0,8.25,
+Llama,LCB/abc325_d,15,15,exit,0.0,0.02,TypeError: unsupported operand type(s) for +: 'int' and 'list'
+Llama,LCB/abc354_d,28,28,timeout,2.0,8.04,
+Llama,LCB/abc369_c,21,21,exit,0.0,0.02,IndexError: list index out of range
+Llama,LCB/abc371_c,30,30,exit,0.0,0.02,TypeError: 'int' object is not subscriptable
+Llama,LCB/arc182_c,28,28,timeout,6.0,8.04,
+Llama,LCB/arc195_c,5,5,exit,0.0,0.02,SyntaxError: unterminated string literal (detected at line 1228)
+Llama,LCB/abc331_d,14,14,timeout,1.0,8.04,
+Llama,LCB/abc390_g,43,43,timeout,1.0,8.06,
+Llama,LCB/abc348_d,28,28,exit,0.0,0.02,"ValueError: not enough values to unpack (expected 3, got 2)"
+Llama,LCB/abc344_e,22,22,timeout,2.0,8.0,
+Llama,LCB/abc379_d,42,42,timeout,3.0,8.04,
+Llama,LCB/abc328_c,14,14,timeout,3.0,8.0,
+Llama,LCB/abc346_e,28,28,exit,0.0,0.01,IndexError: list index out of range
+Llama,LCB/abc323_b,12,12,exit,0.0,0.01,SyntaxError: '(' was never closed
+Qwen,LCB/abc351_c,27,27,timeout,2.0,8.05,
+Qwen,LCB/abc391_f,43,43,timeout,6.0,8.04,
+Qwen,LCB/abc364_e,32,32,timeout,4.0,8.04,
+Qwen,LCB/abc351_d,27,27,timeout,2.0,8.03,
+Qwen,LCB/abc321_d,15,15,timeout,5.0,8.03,
+Qwen,LCB/abc351_f,11,11,timeout,2.0,8.04,
+Qwen,LCB/abc321_e,8,8,timeout,1.0,8.04,
+Qwen,LCB/arc186_d,44,44,timeout,19.0,8.04,
+Qwen,LCB/abc323_d,15,15,timeout,2.0,8.63,
+Qwen,LCB/abc329_d,15,15,exit,1.0,0.02,TypeError: '<' not supported between instances of 'int' and 'NoneType'
+Qwen,LCB/abc363_f,31,31,timeout,0.0,8.09,
+Qwen,LCB/abc388_c,43,43,timeout,4.0,8.04,
+Qwen,LCB/abc313_a,15,15,exit,3.0,0.01,ValueError: max() iterable argument is empty
+Qwen,LCB/abc354_e,22,22,exit,0.0,0.01,KeyError: 5
+Qwen,LCB/abc391_g,43,43,timeout,2.0,8.01,
+Qwen,LCB/abc301_d,15,15,exit,0.0,0.01,IndexError: tuple index out of range
+Qwen,LCB/abc361_f,30,30,timeout,1.0,8.09,
+Qwen,LCB/abc358_e,22,22,exit,0.0,0.02,TypeError: 'int' object is not subscriptable
+Qwen,LCB/arc196_d,42,42,exit,1.0,0.02,IndexError: list index out of range
+Qwen,LCB/abc366_f,27,27,timeout,2.0,8.04,
+Qwen,LCB/abc315_d,15,15,timeout,0.0,8.04,
+Qwen,LCB/abc373_e,27,27,timeout,2.0,8.04,
+Qwen,LCB/abc371_d,20,20,exit,0.0,0.02,NameError: name 'bisect_left' is not defined
+Qwen,LCB/abc335_c,13,13,timeout,2.0,8.04,
+Qwen,LCB/abc370_c,21,21,exit,0.0,0.02,TypeError: min_string() takes 2 positional arguments but 25 were given
+Qwen,LCB/abc333_d,15,15,exit,0.0,0.02,IndexError: list index out of range
+Qwen,LCB/abc389_g,43,43,exit,0.0,0.02,IndexError: list index out of range
+Qwen,LCB/abc380_f,43,43,exit,0.0,0.01,IndexError: list index out of range
+Qwen,LCB/abc377_g,40,40,timeout,6.0,8.04,
+Qwen,LCB/1899_D,13,13,timeout,1.0,8.06,
+Qwen,LCB/abc338_e,15,15,timeout,5.0,8.03,
+Qwen,LCB/abc318_d,15,15,exit,0.0,0.01,IndexError: list index out of range
+Qwen,LCB/arc194_c,43,43,timeout,4.0,8.04,
+Qwen,LCB/abc370_g,29,29,timeout,3.0,8.04,
+Qwen,LCB/abc396_b,42,42,exit,0.0,0.01,IndexError: pop from empty list
+Qwen,LCB/abc365_e,22,22,timeout,2.0,8.04,
+Qwen,LCB/abc366_e,21,21,timeout,0.0,8.01,
+Qwen,LCB/abc301_f,15,15,exit,0.0,0.02,IndexError: list index out of range
+Qwen,LCB/abc398_g,43,43,exit,4.0,0.02,ValueError: 67 is not in list
+Qwen,LCB/abc362_d,31,31,timeout,3.0,8.04,
+Qwen,LCB/arc192_d,43,43,timeout,2.0,8.06,
+Qwen,LCB/abc367_g,21,21,timeout,3.0,8.04,
+Qwen,LCB/abc337_e,13,13,exit,0.0,0.01,ValueError: invalid literal for int() with base 10: '3 1'
+Qwen,LCB/abc384_e,43,43,exit,0.0,0.01,SyntaxError: no binding for nonlocal 'grid' found
+Qwen,LCB/arc193_a,42,42,exit,1.0,0.02,IndexError: list index out of range
+Qwen,LCB/abc370_e,28,28,exit,2.0,0.01,IndexError: list index out of range
+Qwen,LCB/arc195_e,43,43,exit,0.0,0.01,IndexError: list index out of range
+Qwen,LCB/abc344_c,21,21,timeout,1.0,8.04,
+Qwen,LCB/abc341_e,14,14,timeout,2.0,8.04,
+Qwen,LCB/arc190_d,43,43,timeout,2.0,8.04,
+Qwen,LCB/abc307_e,15,15,timeout,2.0,8.4,
+Qwen,LCB/abc369_e,28,28,exit,0.0,0.02,NameError: name 'heapq' is not defined. Did you mean: 'help'? Or did you forget to import 'heapq'?
+Qwen,LCB/abc310_d,16,16,timeout,3.0,8.04,
+Qwen,LCB/abc375_f,29,29,exit,1.0,0.02,IndexError: list index out of range
+Qwen,LCB/abc331_c,15,15,timeout,4.0,8.04,
+Qwen,LCB/abc356_e,23,23,timeout,3.0,8.04,
+Qwen,LCB/abc397_g,43,43,exit,0.0,0.01,NameError: name 'combinations' is not defined
+Qwen,LCB/abc336_d,15,15,none,,,
+Qwen,LCB/abc322_c,14,14,exit,0.0,0.02,ValueError: 1 is not in list
+Qwen,LCB/abc353_d,22,22,timeout,2.0,8.04,
+Qwen,LCB/abc363_e,30,30,timeout,3.0,8.05,
+Qwen,LCB/abc367_e,28,28,timeout,2.0,8.04,
+Qwen,LCB/abc302_e,14,14,exit,0.0,0.02,KeyError: 0
+Qwen,LCB/abc304_c,15,15,timeout,4.0,8.04,
+Qwen,LCB/abc346_c,22,22,timeout,3.0,8.04,
+Qwen,LCB/abc344_d,28,28,timeout,3.0,8.06,
+Qwen,LCB/abc305_c,15,15,exit,0.0,0.01,TypeError: 'NoneType' object is not subscriptable
+Qwen,LCB/abc387_f,43,43,exit,2.0,0.02,IndexError: list assignment index out of range
+Qwen,LCB/abc384_d,44,44,timeout,15.0,8.01,
+Qwen,LCB/abc370_b,16,16,exit,1.0,0.01,IndexError: list index out of range
+Qwen,LCB/abc330_d,15,15,timeout,7.0,8.04,
+Qwen,LCB/abc312_e,15,15,timeout,5.0,8.04,
+Qwen,LCB/abc338_c,16,16,exit,3.0,0.01,ZeroDivisionError: integer division or modulo by zero
+Qwen,LCB/abc353_c,22,22,timeout,2.0,8.04,
+Qwen,LCB/arc181_d,27,27,exit,0.0,0.02,NameError: name 'bisect' is not defined. Did you forget to import 'bisect'?
+Qwen,LCB/abc313_c,15,15,timeout,2.0,8.04,
+Qwen,LCB/abc342_e,15,15,timeout,1.0,8.25,
+Qwen,LCB/arc183_c,22,22,timeout,7.0,8.04,
+Qwen,LCB/abc335_d,13,13,timeout,2.0,8.04,
+Qwen,LCB/abc355_d,22,22,timeout,3.0,8.05,
+Qwen,LCB/arc189_b,42,42,timeout,9.0,8.04,
+Qwen,LCB/abc306_b,14,14,exit,0.0,0.02,ValueError: invalid literal for int() with base 2: '1 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+Qwen,LCB/abc380_g,43,43,timeout,3.0,8.04,
+Qwen,LCB/abc340_e,15,15,timeout,1.0,8.04,
+Qwen,LCB/abc363_d,20,20,timeout,2.0,8.02,
+Qwen,LCB/abc380_d,43,43,exit,0.0,0.01,IndexError: string index out of range
+Qwen,LCB/abc400_c,43,43,timeout,9.0,8.1,
+Qwen,LCB/abc372_c,17,17,exit,0.0,0.02,ValueError: invalid literal for int() with base 10: 'ABCDABC'
+Qwen,LCB/abc302_f,16,16,timeout,7.0,8.04,
+Qwen,LCB/abc375_e,52,52,exit,0.0,0.02,IndexError: list index out of range
+Qwen,LCB/arc185_d,42,42,exit,1.0,0.01,MemoryError
+Qwen,LCB/abc352_d,23,23,exit,3.0,0.07,IndexError: list index out of range
+Qwen,LCB/abc349_e,22,22,timeout,0.0,8.01,
+Qwen,LCB/abc375_g,45,45,timeout,3.0,8.05,
+Qwen,LCB/abc331_e,15,15,timeout,4.0,8.02,
+Qwen,LCB/abc369_g,27,27,timeout,2.0,8.05,
+Qwen,LCB/abc356_d,31,31,timeout,2.0,8.04,
+Qwen,LCB/abc322_d,18,18,exit,0.0,0.02,EOFError: EOF when reading a line
+Qwen,LCB/abc350_d,28,28,timeout,3.0,8.04,
+Qwen,LCB/abc391_d,42,42,exit,0.0,0.02,IndexError: list index out of range
+Qwen,LCB/abc386_c,46,46,exit,1.0,0.01,TypeError: 'bool' object is not iterable
+Qwen,LCB/abc377_e,50,50,timeout,1.0,8.04,
+Qwen,LCB/abc340_b,13,13,exit,0.0,0.01,"ValueError: not enough values to unpack (expected 2, got 1)"
+Qwen,LCB/abc386_d,44,44,exit,0.0,0.02,TypeError: object of type 'NoneType' has no len()
+Qwen,LCB/abc377_d,32,32,timeout,3.0,8.03,
+Qwen,LCB/abc376_e,38,38,exit,2.0,1.11,IndexError: list index out of range
+Qwen,LCB/abc341_c,14,14,none,,,
+Qwen,LCB/abc350_e,23,23,exit,0.0,0.02,RecursionError: maximum recursion depth exceeded
+Qwen,LCB/abc346_d,23,23,timeout,3.0,8.04,
+Qwen,LCB/abc306_c,15,15,exit,0.0,0.02,KeyError: 2
+Qwen,LCB/abc368_c,21,21,timeout,1.0,8.03,
+Qwen,LCB/abc309_d,14,14,exit,0.0,0.02,IndexError: list assignment index out of range
+Qwen,LCB/abc366_c,20,20,exit,0.0,0.02,IndexError: list index out of range
+Qwen,LCB/arc193_b,42,42,exit,0.0,0.01,TypeError: 'int' object is not subscriptable
+Qwen,LCB/abc319_e,13,13,timeout,0.0,8.27,
+Qwen,LCB/abc359_d,32,32,exit,1.0,0.01,MemoryError
+Qwen,LCB/abc390_e,42,42,timeout,4.0,8.04,
+Qwen,LCB/abc392_g,43,43,timeout,3.0,8.04,
+Qwen,LCB/arc190_c,42,42,timeout,9.0,8.01,
+Qwen,LCB/abc367_c,21,21,exit,0.0,0.01,TypeError: unsupported operand type(s) for +: 'int' and 'range'
+Qwen,LCB/abc390_f,43,43,timeout,6.0,8.06,
+Qwen,LCB/abc324_d,15,15,timeout,2.0,8.04,
+Qwen,LCB/abc302_b,15,15,exit,0.0,0.02,TypeError: 'NoneType' object is not iterable
+Qwen,LCB/abc305_d,14,14,timeout,3.0,8.03,
+Qwen,LCB/1883_B,4,4,exit,0.0,0.02,ValueError: invalid literal for int() with base 10: 'ab'
+Qwen,LCB/abc374_f,43,43,timeout,2.0,8.04,
+Qwen,LCB/abc323_e,15,15,exit,0.0,0.01,TypeError: 'int' object is not subscriptable
+Qwen,LCB/arc188_a,43,43,exit,0.0,0.01,IndexError: list index out of range
+Qwen,LCB/abc361_d,23,23,exit,4.0,0.01,NameError: name 'operations' is not defined
+Qwen,LCB/abc347_c,28,28,timeout,5.0,8.04,
+Qwen,LCB/abc353_e,27,27,timeout,3.0,8.46,
+Qwen,LCB/abc368_g,27,27,timeout,2.0,8.04,
+Qwen,LCB/abc400_b,44,44,exit,16.0,0.01,ZeroDivisionError: integer division or modulo by zero
+Qwen,LCB/abc371_g,28,28,timeout,0.0,8.04,
+Qwen,LCB/abc320_e,15,15,exit,0.0,0.02,IndexError: list index out of range
+Qwen,LCB/abc395_e,44,44,exit,0.0,0.02,"ValueError: not enough values to unpack (expected 3, got 2)"
+Qwen,LCB/abc388_d,43,43,timeout,5.0,8.04,
+Qwen,LCB/arc189_c,44,44,exit,1.0,0.01,NameError: name 'red_box' is not defined
+Qwen,LCB/abc367_f,27,27,timeout,2.0,8.05,
+Qwen,LCB/abc311_c,15,15,exit,0.0,0.02,IndexError: list index out of range
+Qwen,LCB/arc183_a,29,29,exit,0.0,0.02,ValueError: factorial() not defined for negative values
+Qwen,LCB/abc396_f,43,43,timeout,0.0,8.04,
+Qwen,LCB/abc350_c,3,3,timeout,0.0,8.04,
+Qwen,LCB/abc372_f,28,28,exit,0.0,0.02,TypeError: 'int' object is not subscriptable
+Qwen,LCB/abc306_e,13,13,exit,0.0,0.02,NameError: name 'heapq' is not defined. Did you mean: 'help'? Or did you forget to import 'heapq'?
+Qwen,LCB/abc304_d,14,14,exit,0.0,0.02,IndexError: list index out of range
+Qwen,LCB/abc361_e,22,22,timeout,2.0,8.27,
+Qwen,LCB/abc314_f,14,14,timeout,3.0,8.26,
+Qwen,LCB/abc338_d,15,15,timeout,4.0,8.36,
+Qwen,LCB/abc388_f,43,43,timeout,19.0,8.04,
+Qwen,LCB/abc379_e,42,42,timeout,20.0,8.01,
+Qwen,LCB/abc364_f,31,31,timeout,4.0,8.21,
+Qwen,LCB/abc352_e,28,28,exit,0.0,0.02,TypeError: object of type 'int' has no len()
+Qwen,LCB/abc326_e,15,15,timeout,7.0,8.04,
+Qwen,LCB/abc371_e,20,20,timeout,2.0,8.35,
+Qwen,LCB/abc382_d,41,41,timeout,9.0,8.04,
+Qwen,LCB/arc186_c,2,2,timeout,0.0,8.13,
+Qwen,LCB/abc329_f,14,14,exit,0.0,0.02,RuntimeError: dictionary changed size during iteration
+Qwen,LCB/abc393_f,42,42,timeout,5.0,8.05,
+Qwen,LCB/abc334_e,15,15,timeout,3.0,8.04,
+Qwen,LCB/abc368_e,21,21,timeout,3.0,8.05,
+Qwen,LCB/arc185_e,43,43,timeout,6.0,8.04,
+Qwen,LCB/abc389_d,43,43,timeout,4.0,8.04,
+Qwen,LCB/abc357_d,23,23,timeout,2.0,8.04,
+Qwen,LCB/abc348_e,23,23,exit,0.0,0.02,IndexError: list index out of range
+Qwen,LCB/abc387_c,43,43,timeout,2.0,8.04,
+Qwen,LCB/abc364_d,21,21,timeout,3.0,8.04,
+Qwen,LCB/abc309_e,14,14,exit,0.0,0.02,IndexError: list index out of range
+Qwen,LCB/abc318_e,14,14,timeout,5.0,8.06,
+Qwen,LCB/abc380_c,42,42,exit,1.0,0.01,IndexError: list index out of range
+Qwen,LCB/abc351_e,22,22,timeout,2.0,8.04,
+Qwen,LCB/abc355_e,26,26,exit,0.0,0.02,ValueError: invalid literal for int() with base 10: '31 41 59 26 53 58 97 93'
+Qwen,LCB/abc385_d,42,42,timeout,1.0,8.04,
+Qwen,LCB/abc375_d,34,34,timeout,4.0,8.04,
+Qwen,LCB/abc389_b,42,42,timeout,1.0,8.03,
+Qwen,LCB/abc343_d,15,15,timeout,1.0,8.06,
+Qwen,LCB/abc311_e,16,16,timeout,3.0,8.04,
+Qwen,LCB/abc366_d,20,20,exit,0.0,0.02,NameError: name 'z' is not defined
+Qwen,LCB/arc182_a,28,28,timeout,3.0,8.05,
+Qwen,LCB/abc333_c,15,15,timeout,2.0,8.29,
+Qwen,LCB/abc312_f,15,15,timeout,3.0,8.35,
+Qwen,LCB/abc373_g,27,27,exit,0.0,0.03,NameError: name 'permutations' is not defined
+Qwen,LCB/abc333_b,15,15,exit,0.0,0.01,"KeyError: ('E', 'C')"
+Qwen,LCB/abc400_e,5,5,timeout,1.0,8.04,
+Qwen,LCB/arc193_d,2,2,timeout,0.0,8.03,
+Qwen,LCB/abc314_e,15,15,exit,3.0,0.03,RecursionError: maximum recursion depth exceeded
+Qwen,LCB/abc347_e,22,22,timeout,2.0,8.04,
+Qwen,LCB/abc339_c,15,15,timeout,0.0,8.04,
+Qwen,LCB/abc372_e,27,27,timeout,5.0,8.04,
+Qwen,LCB/abc314_d,14,14,timeout,4.0,8.04,
+Qwen,LCB/arc182_e,28,28,timeout,4.0,8.35,
+Qwen,LCB/abc354_d,28,28,timeout,2.0,8.04,
+Qwen,LCB/abc369_c,21,21,timeout,3.0,8.04,
+Qwen,LCB/abc371_c,30,30,timeout,4.0,8.04,
+Qwen,LCB/arc182_c,28,28,exit,1.0,0.02,IndexError: list index out of range
+Qwen,LCB/abc331_d,14,14,exit,2.0,0.02,IndexError: list index out of range
+Qwen,LCB/abc368_d,28,28,timeout,3.0,8.05,
+Qwen,LCB/arc194_d,42,42,timeout,4.0,8.03,
+Qwen,LCB/1899_B,13,13,exit,0.0,0.03,UnboundLocalError: cannot access local variable 'k' where it is not associated with a value
+Qwen,LCB/abc390_g,43,43,timeout,2.0,8.04,
+Qwen,LCB/abc348_d,28,28,timeout,5.0,8.05,
+Qwen,LCB/abc344_e,22,22,timeout,2.0,8.04,
+Qwen,LCB/abc319_c,15,15,exit,0.0,0.18,TypeError: object of type 'itertools.permutations' has no len()
+Qwen,LCB/abc304_e,13,13,timeout,2.0,8.05,
+Qwen,LCB/abc379_d,42,42,timeout,0.0,8.11,
+Qwen,LCB/abc328_c,14,14,timeout,3.0,8.05,

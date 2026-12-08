@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICT-Eval Trace Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column with a sticky section rail; every finding is a claim, then the numbers that back it. */
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --ink:#16212c; --muted:#5a6876; --line:#d5dce3;
+  --trace:#0b6e77;      /* the trace-based model */
+  --crash:#b8471d;      /* the crash bit / crash detector */
+  --band:#e3e9ee;       /* equivalence band, bar tracks */
+  --tint:#e8f1f2;
+  --display:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#10171d; --surface:#18222b; --ink:#e6ecf1; --muted:#9aa8b5; --line:#2c3a46;
+    --trace:#4fc0c9; --crash:#f08a5d; --band:#25323d; --tint:#17303a;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#10171d; --surface:#18222b; --ink:#e6ecf1; --muted:#9aa8b5; --line:#2c3a46;
+  --trace:#4fc0c9; --crash:#f08a5d; --band:#25323d; --tint:#17303a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:var(--trace)}
+a:focus-visible{outline:2px solid var(--trace);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:190px minmax(0,1fr);gap:48px;align-items:start}
+nav.rail{position:sticky;top:20px;padding-top:44px;font-family:var(--mono);font-size:13px}
+nav.rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;border-left:1px solid var(--line)}
+nav.rail a{display:block;padding:1px 0 1px 14px;color:var(--muted);text-decoration:none;margin-left:-1px;border-left:2px solid transparent}
+nav.rail a:hover{color:var(--ink);border-left-color:var(--trace)}
+main{min-width:0;padding-bottom:80px}
+header.top{padding:44px 0 8px}
+.kicker{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.02em;margin:0 0 14px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(32px,5vw,50px);line-height:1.08;margin:0 0 18px;text-wrap:balance;max-width:17em}
+h2{font-family:var(--display);font-weight:600;font-size:30px;line-height:1.15;margin:0 0 14px;text-wrap:balance}
+h3{font-family:var(--body);font-weight:600;font-size:18px;margin:34px 0 8px;text-wrap:balance}
+p{margin:0 0 14px;max-width:66ch}
+.lede{font-size:20px;line-height:1.5;max-width:60ch}
+section{padding:56px 0 0;scroll-margin-top:12px}
+.tag{font-family:var(--mono);font-size:13px;color:var(--trace);margin:0 0 6px}
+.result{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--crash);padding:20px 24px;margin:26px 0 0;max-width:780px}
+.result strong.h{display:block;font-family:var(--mono);font-size:13px;color:var(--crash);margin-bottom:6px;font-weight:600}
+.result p{margin:0;font-size:19px;line-height:1.5;max-width:none}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0 0}
+.facts div{background:var(--surface);padding:16px 18px}
+.facts b{display:block;font-family:var(--mono);font-weight:500;font-size:26px;font-variant-numeric:tabular-nums}
+.facts span{font-size:14px;color:var(--muted);line-height:1.35;display:block}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:18px 0}
+.card{background:var(--surface);border:1px solid var(--line);padding:18px 20px}
+.card h4{margin:0 0 6px;font-size:16px;font-weight:600}
+.card p{margin:0;font-size:15.5px;color:var(--muted);max-width:none}
+.card.t{border-top:4px solid var(--trace)} .card.c{border-top:4px solid var(--crash)}
+pre.demo{font-family:var(--mono);font-size:13.5px;line-height:1.65;background:var(--surface);border:1px solid var(--line);padding:16px 18px;overflow-x:auto;margin:18px 0 6px}
+pre.demo .c{color:var(--crash);font-weight:600} pre.demo .t{color:var(--trace);font-weight:600} pre.demo .m{color:var(--muted)}
+.note{font-size:14px;color:var(--muted);max-width:70ch}
+figure{margin:22px 0}
+figure .plate{background:#fff;border:1px solid var(--line);padding:14px;overflow-x:auto}
+figure img{display:block;max-width:100%;height:auto;min-width:560px}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;max-width:76ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--surface);border:1px solid var(--line)}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.grp td{border-top:2px solid var(--line)}
+tr.ref td{background:var(--tint)}
+.cell{display:grid;grid-template-columns:46px 1fr 14px;gap:8px;align-items:center;min-width:150px}
+.cell .v{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.track{position:relative;height:10px;background:var(--band)}
+.track i{position:absolute;left:0;top:0;bottom:0;background:var(--muted);opacity:.55}
+.track i.ict{background:var(--trace);opacity:1}
+.track i.cr{background:var(--crash);opacity:1}
+.track u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--crash)}
+.mark{font-size:11px;line-height:1}
+.up{color:var(--trace)} .dn{color:var(--crash)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--muted);margin:10px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{display:inline-block;width:14px;height:10px}
+.chart{background:var(--surface);border:1px solid var(--line);padding:16px 14px 10px;margin:18px 0 6px}
+.chart svg{display:block;width:100%;height:auto;min-width:520px}
+.chart text{font-family:var(--mono);font-size:12.5px;fill:var(--ink)}
+.chart text.mu{fill:var(--muted)}
+.hbar{display:grid;grid-template-columns:minmax(120px,210px) 1fr 54px;gap:12px;align-items:center;font-size:15px;padding:7px 0}
+.hbar .track{height:16px}
+.hbar .v{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.stack{display:flex;height:34px;border:1px solid var(--line);margin:14px 0 8px}
+.stack div{height:100%}
+.answer{border:1px solid var(--line);background:var(--tint);padding:16px 20px;margin:26px 0 0;max-width:780px}
+.answer b{font-family:var(--mono);font-size:13px;display:block;margin-bottom:4px}
+.answer p{margin:0;max-width:none}
+ul.clean{margin:10px 0 0;padding-left:20px;max-width:70ch}
+ul.clean li{margin-bottom:9px}
+footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:860px){
+  .grid{grid-template-columns:minmax(0,1fr);gap:0}
+  nav.rail{position:static;padding-top:20px}
+  nav.rail ol{flex-direction:row;flex-wrap:wrap;gap:6px 16px;border-left:0}
+  nav.rail a{padding-left:0;border-left:0}
+  header.top{padding-top:24px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .hbar{grid-template-columns:minmax(0,1fr) 54px}
+  .hbar .track{grid-column:1 / -1;order:3}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="grid">
+
+<nav class="rail" aria-label="Sections">
+  <ol>
+    <li><a href="#question">The question</a></li>
+    <li><a href="#study">Study design</a></li>
+    <li><a href="#icteval">ICT-Eval</a></li>
+    <li><a href="#rq1">RQ1 Traces vs crashes</a></li>
+    <li><a href="#rq2">RQ2 Transfer and cost</a></li>
+    <li><a href="#rq3">RQ3 LLM judges</a></li>
+    <li><a href="#takeaways">Takeaways</a></li>
+    <li><a href="#limits">Limits</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<header class="top">
+  <p class="kicker">Negative-results study · reference-free correctness prediction for LLM-generated code</p>
+  <h1>Do execution traces help beyond crashes in LLM code correctness prediction?</h1>
+  <p class="lede">An execution trace shows what a program computes, so it looks like the missing evidence for predicting whether generated code is correct. But a trace also reveals whether the program crashed, and a test runner gives that signal for free. We asked whether traces add anything beyond that one bit.</p>
+
+  <div class="result">
+    <strong class="h">Negative result</strong>
+    <p>Execution traces give no detectable gain beyond the crash signal in our experiments. ICT-Eval is not better than a crash detector in problem-level Somers' D, and once a code-only model's ranking also uses the crash bit, a gain from traces larger than 0.02 in Somers' D is ruled out on BigCodeBench and pooled within benchmarks.</p>
+  </div>
+
+  <div class="facts">
+    <div><b>5,010</b><span>solutions to 1,670 problems, three per problem</span></div>
+    <div><b>3 + 1</b><span>benchmarks, plus a sealed LiveCodeBench set of 611 problems</span></div>
+    <div><b>27</b><span>LLM-judge configurations on the same rows</span></div>
+    <div><b>+0.005</b><span>trace gain once both models know the crash bit, 95% CI [−0.010, +0.020]</span></div>
+  </div>
+</header>
+
+<section id="question">
+  <p class="tag">The question</p>
+  <h2>A predictor can look strong simply by noticing crashes</h2>
+  <p>Reference-free predictors estimate whether code passes its hidden test suite without a reference solution. LLM judges and learned scorers read the problem and the code. They never observe what the program does, so a solution that runs cleanly and still returns the wrong answer, a <em>silent failure</em>, is hard for them to catch. Traces record the values a program computes and look like the fix.</p>
+  <p>The catch is that crashes are common among wrong solutions: 16.5%, 32.6% and 37.3% of the incorrect solutions on HumanEval+, MBPP+ and BigCodeBench in our data. A crash detector needs no training, and no crashing solution passes the full suite in our data.</p>
+
+  <div class="two">
+    <div class="card c"><h4>Crash detector</h4><p>Score = 1 − crashed, on the exposed test inputs. No model, no training, no expected outputs.</p></div>
+    <div class="card t"><h4>Execution trace</h4><p>Line by line, the values of the solution's variables, its return values and its exception types on the same inputs. It contains the crash bit, and possibly more.</p></div>
+  </div>
+
+<pre class="demo"><span class="m"># Illustration only, not a row from the data. Task: return the median of a list.</span>
+candidate A   median([])         raises IndexError     <span class="c">crashed = 1</span>   incorrect
+candidate B   median([1,3,2,4])  returns 3             <span class="t">crashed = 0</span>   incorrect  <span class="m">(silent failure)</span>
+candidate C   median([1,3,2,4])  returns 2.5           <span class="t">crashed = 0</span>   correct</pre>
+  <p class="note">The crash bit separates A from the rest at no cost. Telling B from C needs the expected output, which a reference-free method does not have. Whether a learned model can still get something out of the trace is the empirical question.</p>
+</section>
+
+<section id="study">
+  <p class="tag">Study design</p>
+  <h2>Every predictor is scored on the same rows, with and without the crash bit</h2>
+  <p>Three open-weight generators each write one solution per task. Each solution is labelled correct if and only if it passes the benchmark's full test suite. Half of the tests are <em>exposed</em>: predictors may observe how the program behaves on these inputs, but never the expected outputs and never the hidden tests. Each predictor gives one score per solution, and we measure how well the scores rank correct above incorrect solutions, out of fold (five folds by task), with a paired bootstrap over problems.</p>
+
+  <figure>
+    <div class="plate"><img src="pipeline.png" alt="Study pipeline: benchmarks and three LLM generators produce solutions; each is run on the exposed tests to give a trace and a crash bit; all predictors are scored against the full-suite label with Somers' D, with and without the crash bit." width="1826" height="661"></div>
+    <figcaption>Study pipeline. The numbered circles show which research question each comparison answers. The full suite (dashed) gives the ground-truth label and is never shown to a predictor.</figcaption>
+  </figure>
+
+  <h3>Benchmarks and generation outcomes</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Benchmark</th><th class="n">tasks</th><th class="n">solutions</th><th class="n">pass rate R1 / Llama / Qwen</th><th class="n">crash rate</th><th>labels</th></tr></thead>
+    <tbody>
+      <tr><td>HumanEval+</td><td class="n">164</td><td class="n">492</td><td class="n">.915 / .549 / .835</td><td class="n">.039</td><td>EvalPlus</td></tr>
+      <tr><td>MBPP+</td><td class="n">374</td><td class="n">1,122</td><td class="n">.810 / .564 / .674</td><td class="n">.103</td><td>EvalPlus</td></tr>
+      <tr><td>BigCodeBench</td><td class="n">1,132</td><td class="n">3,396</td><td class="n">.464 / .305 / .391</td><td class="n">.229</td><td>official environment</td></tr>
+      <tr><td>LiveCodeBench (sealed)</td><td class="n">611</td><td class="n">1,833</td><td class="n">.640 / .139 / .239</td><td class="n">.288</td><td>own runner</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Generators: DeepSeek-R1-Distill-Qwen-32B, Llama-3-8B-Instruct, Qwen2.5-Coder-7B-Instruct. Crash rate is a crash on an exposed input, pooled over generators.</p>
+
+  <h3>Three safeguards so that a null result is informative</h3>
+  <div class="two">
+    <div class="card"><h4>A fair comparison</h4><p>The crash detector, prior × not-crashed, a matched no-trace model and an all-tests variant are scored on the same rows as ICT-Eval.</p></div>
+    <div class="card"><h4>Nothing tuned on reported data</h4><p>Model design choices use validation rows only, RQ1 scores are out of fold by task, and LiveCodeBench stays sealed until the final comparison.</p></div>
+    <div class="card"><h4>Valid labels, no leaked outputs</h4><p>HumanEval+ and MBPP+ use the official evaluator. Our BigCodeBench harness agrees with the official one on 99.1–99.8% of solutions. Expected values are stripped from exposed assertions.</p></div>
+    <div class="card"><h4>Power is reported</h4><p>Where the null is “no gain” we also give one-sided upper bounds, minimum detectable effects and an equivalence test against a margin of ±0.04 Somers' D.</p></div>
+  </div>
+  <p class="note">Primary metric: problem-level Somers' D. For each problem, the mean score of its three solutions is compared with its pass fraction over all problem pairs. Ties in a predictor are not rewarded.</p>
+</section>
+
+<section id="icteval">
+  <p class="tag">The instrument</p>
+  <h2>ICT-Eval fuses intent, code and trace</h2>
+  <p>Most predictors we compare cannot use a trace, so we built one that can. ICT-Eval is the instrument of the study, not a method to defend. It is kept deliberately simple, so that a negative result cannot be blamed on an elaborate design.</p>
+
+  <div class="chart" role="img" aria-label="ICT-Eval architecture: one encoder reads the description and code, a second reads the execution trace, and an MLP fuses the two vectors into a probability of full-suite correctness.">
+    <svg viewBox="0 0 760 250">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <g fill="var(--bg)" stroke="var(--line)" stroke-width="1.5">
+        <rect x="6" y="18" width="200" height="86"/><rect x="6" y="146" width="200" height="86"/>
+        <rect x="270" y="30" width="170" height="62"/><rect x="270" y="158" width="170" height="62"/>
+        <rect x="506" y="94" width="120" height="62"/>
+      </g>
+      <rect x="6" y="18" width="5" height="86" fill="var(--muted)"/><rect x="6" y="146" width="5" height="86" fill="var(--trace)"/>
+      <rect x="676" y="94" width="78" height="62" fill="var(--tint)" stroke="var(--trace)" stroke-width="1.5"/>
+      <g stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#ar)">
+        <path d="M206 61H268"/><path d="M206 189H268"/><path d="M440 61H473V112H504"/><path d="M440 189H473V138H504"/><path d="M626 125H674"/>
+      </g>
+      <text x="22" y="42" font-weight="600">Group A</text><text x="22" y="64">task description</text><text x="22" y="84">+ code</text>
+      <text x="22" y="170" font-weight="600">Group B</text><text x="22" y="192">execution trace of</text><text x="22" y="212">the exposed tests</text>
+      <text x="355" y="57" text-anchor="middle">UniXcoder</text><text x="355" y="77" text-anchor="middle" class="mu">512 tokens</text>
+      <text x="355" y="185" text-anchor="middle">UniXcoder</text><text x="355" y="205" text-anchor="middle" class="mu">512 tokens</text>
+      <text x="566" y="121" text-anchor="middle">MLP fusion</text><text x="566" y="141" text-anchor="middle" class="mu">256-512-512-1</text>
+      <text x="715" y="121" text-anchor="middle">P(pass</text><text x="715" y="141" text-anchor="middle">full suite)</text>
+    </svg>
+  </div>
+  <p class="note">Two separately fine-tuned UniXcoder encoders that do not share weights. Each [CLS] vector is projected to 128 dimensions, the two are concatenated, and an MLP with a sigmoid output estimates the probability of full-suite correctness.</p>
+
+  <h3>Controls that isolate the trace</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Predictor</th><th>What it is</th><th>What it answers</th></tr></thead>
+    <tbody>
+      <tr class="ref"><td>Crash detector</td><td>1 − crashed on the exposed inputs, no training</td><td>What execution gives for free</td></tr>
+      <tr><td>No-trace model</td><td>The same model without the trace encoder, same folds, seeds and hyper-parameters</td><td>What the trace branch contributes</td></tr>
+      <tr><td>Crash gate</td><td>Ranks every non-crashing solution above every crashing one; the predictor only orders solutions with the same crash status</td><td>Whether the trace adds anything beyond the crash bit</td></tr>
+      <tr><td>ICT-Eval (all tests)</td><td>One compact trace line per exposed test, so no test is cut by the length limit</td><td>Whether truncation causes the null</td></tr>
+      <tr><td>Prior × not-crashed</td><td>Benchmark × generator pass rate on the train split, zeroed for crashes</td><td>A stronger trivial reference</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Also compared on identical rows: LEVER (with a no-exec control), RankEF, OPENIA and CodeScore-NL retrained on our split, CODE-DiTing zero-shot, and 27 LLM-judge configurations.</p>
+</section>
+
+<section id="rq1">
+  <p class="tag">RQ1</p>
+  <h2>Do traces help beyond a crash detector? No detectable gain.</h2>
+
+  <h3>Step 1. ICT-Eval is not better than the crash detector on any benchmark</h3>
+  <p>Out-of-fold problem-level Somers' D, higher is better. Every 95% interval for ICT-Eval minus the crash detector includes zero. We read this as no evidence that ICT-Eval is better, not as ICT-Eval being worse.</p>
+  <div class="scroll">
+  <table id="rq1t">
+    <thead><tr><th>Predictor</th><th>HumanEval+</th><th>MBPP+</th><th>BigCodeBench</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--crash)"></i>crash detector, also the vertical tick in every cell</span>
+    <span><i class="sw" style="background:var(--trace)"></i>ICT-Eval</span>
+    <span><b class="up">▲</b> / <b class="dn">▼</b> significantly above / below the crash detector after Holm correction</span>
+  </div>
+  <p class="note">LEVER no-exec is a control outside the Holm families. Among the retrained baselines only LEVER, which reads the execution results of the exposed tests, beats the crash detector, and without those results it does not. CODE-DiTing-7B and the R1-32B judges never run the code. They are far above the crash detector on HumanEval+ and MBPP+, the two benchmarks where contamination is possible, and not on BigCodeBench.</p>
+
+  <h3>Step 2. The trace helps only because it reveals crashes</h3>
+  <p>Compared with the identical model trained without traces, ICT-Eval is better by +0.152 on MBPP+ and +0.140 on BigCodeBench. When the crash bit is added to the ranking of <em>both</em> models, the difference disappears.</p>
+  <div class="chart scroll"><svg id="forest" viewBox="0 0 760 330" role="img" aria-label="Forest plot of the difference in Somers' D between ICT-Eval and the No-trace model, without and with the crash bit, per benchmark and pooled within benchmarks."></svg></div>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--muted)"></i>ICT-Eval − No-trace</span>
+    <span><i class="sw" style="background:var(--trace)"></i>both with the crash bit (gated)</span>
+    <span><i class="sw" style="background:var(--band)"></i>equivalence margin ±0.04</span>
+    <span>filled point: 95% CI excludes 0</span>
+  </div>
+  <p class="note">Difference in Somers' D with 95% bootstrap CI, out of fold, mean of seeds 42, 43 and 44.</p>
+
+  <h3>How strong is “no gain”?</h3>
+  <p>Pooled within benchmarks, a trace gain beyond the crash signal larger than 0.04 is ruled out (one-sided upper bound 0.018). The same holds on BigCodeBench alone. HumanEval+ and MBPP+ alone have too few problems to support that claim, so there we only say that no gain was detected. LEVER follows the same pattern: once the crash bit is added back, its execution results add nothing measurable (−0.004 [−0.022, +0.014], single training seed).</p>
+
+  <h3>The metric matters</h3>
+  <p>Under Kendall's τ<sub>b</sub>, ICT-Eval would look significantly <em>worse</em> than the crash detector, because the crash detector leaves 79%, 63% and 42% of problem pairs tied on HumanEval+, MBPP+ and BigCodeBench, and τ<sub>b</sub> rewards ties. Somers' D does not. The null is also specific to this problem-level ranking: in within-cell AUROC, ICT-Eval is above the crash detector on BigCodeBench (+0.035 [+0.016, +0.053]) and pooled (+0.033 [+0.014, +0.051]).</p>
+
+  <div class="answer"><b>Answer to RQ1</b><p>Once the crash bit is added to both rankings, the difference is +0.005 [−0.010, +0.020]. Equivalence within ±0.04 holds on BigCodeBench and pooled within benchmarks only. HumanEval+ is inconclusive and MBPP+ under-powered.</p></div>
+</section>
+
+<section id="rq2">
+  <p class="tag">RQ2</p>
+  <h2>Does the ranking transfer to a held-out benchmark? No.</h2>
+  <p>LiveCodeBench was sealed: no training, model selection, early stopping or threshold used it. It also changes the format from functions to stdin/stdout programs.</p>
+
+  <div class="card" style="margin:18px 0 6px">
+    <div class="hbar"><span>Difficulty tag only, ignores the code</span><div class="track"><i style="width:88.3%"></i></div><span class="v">0.662</span></div>
+    <div class="hbar"><span>Crash detector</span><div class="track"><i class="cr" style="width:57.2%"></i></div><span class="v">0.429</span></div>
+    <div class="hbar"><span>ICT-Eval</span><div class="track"><i class="ict" style="width:27.2%"></i></div><span class="v">0.204</span></div>
+  </div>
+  <p class="note">Problem-level Somers' D on LiveCodeBench, bars drawn on a 0 to 0.75 scale. ICT-Eval minus the crash detector is −0.225 [−0.302, −0.152].</p>
+
+  <p>Two facts explain part of the gap. First, 54% of LiveCodeBench crashes are timeouts, so the crash detector partly measures slowness. Against a detector that does not count timeouts, ICT-Eval's difference is −0.034 [−0.108, +0.036], not different. Second, a score that uses only the problem's difficulty tag already reaches 0.662, so problem-level numbers on this benchmark largely reward ranking easy problems above hard ones.</p>
+  <p>With the crash bit, traces again add no detectable gain (gated ICT-Eval minus gated No-trace −0.010 [−0.025, +0.005]). Predictors that read a model's own view of the code do rank above the crash detector here: 15 of the 27 judge configurations, OPENIA and CODE-DiTing-7B. Problem release dates were not filtered against the models' cut-offs.</p>
+
+  <h3>What ICT-Eval costs to run</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Benchmark</th><th class="n">median (s)</th><th class="n">mean (s)</th><th class="n">p90 (s)</th><th class="n">trace share</th></tr></thead>
+    <tbody>
+      <tr><td>HumanEval+</td><td class="n">0.037</td><td class="n">0.039</td><td class="n">0.051</td><td class="n">63%</td></tr>
+      <tr><td>MBPP+</td><td class="n">0.033</td><td class="n">0.036</td><td class="n">0.045</td><td class="n">61%</td></tr>
+      <tr><td>BigCodeBench</td><td class="n">0.257</td><td class="n">0.619</td><td class="n">1.378</td><td class="n">98%</td></tr>
+      <tr><td>LiveCodeBench</td><td class="n">0.486</td><td class="n">11.568</td><td class="n">41.563</td><td class="n">100%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Inference time per solution on one H100, batch size 1, over a timed sample (51 solutions for HumanEval+, 102 for each of the others). Trace share is the part of the mean time spent running the exposed tests under tracing. The model itself needs a median 0.014 s. Training took 0.32 hours per seed. The crash detector's own untraced run was not timed, so the overhead of tracing over plain execution is not measured.</p>
+
+  <div class="answer"><b>Answer to RQ2</b><p>The negative result for traces transfers to a held-out benchmark. On LiveCodeBench, ICT-Eval is not better than the crash detector (0.204 vs 0.429), nor than a detector that ignores timeouts, and with the crash bit traces again add no detectable gain.</p></div>
+</section>
+
+<section id="rq3">
+  <p class="tag">RQ3</p>
+  <h2>For LLM judges, the backbone and the evidence matter. The scaffold does not.</h2>
+  <p>We crossed three backbones (R1-Distill-Qwen-32B, Qwen2.5-Coder-7B, Llama-3-8B), three scaffolds (Vanilla, CodeJudge, ICE-Score) and three evidence levels (none, exposed inputs, traces of those inputs). Each contrast below compares nine pairs of configurations that agree on the other two factors. Within-cell AUROC ranges from 0.525 to 0.725 across the 27 configurations.</p>
+
+  <div class="scroll">
+  <table id="rq3t">
+    <thead><tr><th>Factor</th><th>Contrast</th><th>mean Δ AUROC</th><th class="n">wins</th><th class="n">Holm p</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+  <p class="note">Mean Δ is the first level minus the second. Bars are drawn from 0 on a scale of −0.03 to +0.10. Holm p is the exact Wilcoxon p-value, Holm-corrected over the nine tests; 0.035 is the smallest value attainable with nine pairs.</p>
+
+  <h3>Traces raise every judge, mostly by revealing crashes</h3>
+  <p>The trace raises all nine judges (+0.093 over no evidence, +0.082 over inputs alone). On non-crashing solutions the gain shrinks to +0.026 and +0.017. Against the same judge's base score <em>plus the crash bit</em>, the trace version is lower for all nine in pooled within-cell AUROC, significantly so for eight.</p>
+
+  <h3>How much each factor explains</h3>
+  <div class="stack" role="img" aria-label="Variance decomposition of 243 cell AUROCs: benchmark by generator cell 27.4%, backbone 26.2%, backbone by cell interaction 21.2%, evidence 9.4%, scaffold 1.6%, other 14.2%.">
+    <div style="width:27.4%;background:var(--muted)"></div>
+    <div style="width:26.2%;background:var(--trace)"></div>
+    <div style="width:21.2%;background:var(--trace);opacity:.5"></div>
+    <div style="width:9.4%;background:var(--crash)"></div>
+    <div style="width:1.6%;background:var(--ink)"></div>
+    <div style="width:14.2%;background:var(--band)"></div>
+  </div>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--muted)"></i>benchmark × generator cell 27.4%</span>
+    <span><i class="sw" style="background:var(--trace)"></i>backbone 26.2%</span>
+    <span><i class="sw" style="background:var(--trace);opacity:.5"></i>backbone × cell 21.2%</span>
+    <span><i class="sw" style="background:var(--crash)"></i>evidence 9.4%</span>
+    <span><i class="sw" style="background:var(--ink)"></i>scaffold 1.6%</span>
+    <span><i class="sw" style="background:var(--band)"></i>other 14.2%</span>
+  </div>
+  <p class="note">Variance decomposition of the 243 cell AUROCs (27 configurations in each of 9 benchmark × generator cells). On non-crashing solutions the evidence explains only 1.1%. The best scaffold depends on the backbone, Vanilla for R1-32B and ICE-Score for the two small models.</p>
+
+  <div class="answer"><b>Answer to RQ3</b><p>Among the judge factors, accuracy is set mainly by the backbone, and the prompting scaffold has no consistent effect. Traces raise every configuration, but mostly by revealing crashes, and test inputs alone give no significant gain.</p></div>
+</section>
+
+<section id="takeaways">
+  <p class="tag">Takeaways</p>
+  <h2>What this means for evaluating execution-aware predictors</h2>
+  <ul class="clean">
+    <li><strong>Report a crash detector and a crash-gated, trace-free control.</strong> Without them, our gains over a trace-free model (+0.152 and +0.140) read as evidence for traces, when the gated contrasts are +0.023 and +0.003.</li>
+    <li><strong>Use a tie-neutral rank metric.</strong> Kendall's τ<sub>b</sub> rewards a heavily tied baseline and turns “not better” into “significantly worse”.</li>
+    <li><strong>Be careful with pooled results.</strong> They mostly reflect benchmark base rates. Pooled, ICT-Eval falls below prior × not-crashed (−0.054), although not on any single benchmark.</li>
+    <li><strong>For LLM judges, invest in the backbone and the evidence.</strong> The prompting scaffold is the least likely lever.</li>
+    <li><strong>Watch for benchmark shortcuts.</strong> A difficulty tag alone reaches Somers' D 0.662 on LiveCodeBench, and MBPP prompts include an example assert.</li>
+  </ul>
+  <p style="margin-top:16px">Where a test runner is available, checking that the code runs without crashing is nearly free and, in our data, ranks as well as the trained trace model.</p>
+</section>
+
+<section id="limits">
+  <p class="tag">Limits</p>
+  <h2>What the result does not show</h2>
+  <p>We do not claim that traces carry no information. We claim that, with these encoders and prompts and at these sample sizes, any gain beyond the crash signal is below about 0.02 in pooled-within Somers' D.</p>
+  <ul class="clean">
+    <li>Python only, three open-weight generators, one learned architecture family and one trace format (values, returns and exceptions, cut at 512 tokens, over the first 50% of the tests).</li>
+    <li>Equivalence is established only on BigCodeBench and in the pooled-within estimate, to which BigCodeBench contributes 89% of the pairs. HumanEval+ is inconclusive and MBPP+ is under-powered.</li>
+    <li>Somers' D, the equivalence margin and the pooled-within estimate were chosen after seeing results, as were the LEVER no-exec control and the gated LEVER comparison.</li>
+    <li>Three of the four benchmarks are public and may be contaminated for the models used. We did not test for contamination or for judge self-preference.</li>
+    <li>Other trace encodings, such as control-flow-only or state-difference traces, other exposure fractions and other languages may behave differently.</li>
+  </ul>
+  <footer>All numbers on this page are taken from the paper's tables and the frozen analysis outputs of the replication package.</footer>
+</section>
+
+</main>
+</div>
+</div>
+
+<script>
+(function(){
+  // RQ1 table: [name, HE+, MBPP+, BCB, marks, kind, groupStart]
+  var MAX=0.75, crash=[0.195,0.342,0.379];
+  var rows=[
+    ["Crash detector",0.195,0.342,0.379,"   ","cr",0],
+    ["Prior × not-crashed",0.197,0.349,0.385,"   ","",0],
+    ["ICT-Eval",0.153,0.327,0.346,"   ","ict",1],
+    ["ICT-Eval (all tests)",0.122,0.361,0.381,"   ","ict",0],
+    ["LEVER",0.308,0.468,0.432," ^^","",1],
+    ["LEVER no-exec (control)",0.205,0.307,0.273,"   ","",0],
+    ["RankEF",0.067,0.199,0.239,"  v","",0],
+    ["OPENIA",0.421,0.452,0.360,"   ","",0],
+    ["CODE-DiTing-7B",0.649,0.601,0.318,"^^ ","",1],
+    ["Vanilla R1-32B judge",0.715,0.553,0.293,"^^v","",0],
+    ["CodeJudge R1-32B judge",0.575,0.578,0.264,"^^v","",0],
+    ["ICE-Score R1-32B judge",0.429,0.481,0.256," ^v","",0]
+  ];
+  var tb=document.querySelector("#rq1t tbody"), h="";
+  rows.forEach(function(r){
+    h+='<tr class="'+(r[6]?"grp ":"")+(r[5]==="cr"?"ref":"")+'"><td>'+r[0]+"</td>";
+    for(var j=0;j<3;j++){
+      var m=r[4][j], mk=m==="^"?'<b class="mark up" title="significantly above the crash detector">▲</b>':m==="v"?'<b class="mark dn" title="significantly below the crash detector">▼</b>':"<span></span>";
+      h+='<td><div class="cell"><span class="v">'+r[j+1].toFixed(3)+'</span><div class="track"><i class="'+r[5]+'" style="width:'+(r[j+1]/MAX*100).toFixed(1)+'%"></i><u style="left:'+(crash[j]/MAX*100).toFixed(1)+'%"></u></div>'+mk+"</div></td>";
+    }
+    h+="</tr>";
+  });
+  tb.innerHTML=h;
+
+  // RQ3 table
+  var f=[
+    ["Backbone","R1-32B − Qwen2.5-7B",0.075,"9/9","0.035"],
+    ["","R1-32B − Llama-3-8B",0.096,"9/9","0.035"],
+    ["","Qwen2.5-7B − Llama-3-8B",0.021,"8/9","0.156"],
+    ["Evidence","+trace − base",0.093,"9/9","0.035"],
+    ["","+trace − +inputs",0.082,"9/9","0.035"],
+    ["","+inputs − base",0.010,"8/9","0.137"],
+    ["Scaffold","Vanilla − CodeJudge",-0.016,"3/9","0.387"],
+    ["","Vanilla − ICE-Score",-0.025,"4/9","0.387"],
+    ["","CodeJudge − ICE-Score",-0.009,"2/9","0.387"]
+  ];
+  var lo=-0.03, hi=0.10, z=(0-lo)/(hi-lo)*100; h="";
+  f.forEach(function(r){
+    var sig=r[4]==="0.035", w=Math.abs(r[2])/(hi-lo)*100, left=r[2]<0?z-w:z;
+    h+='<tr class="'+(r[0]?"grp":"")+'"><td>'+r[0]+"</td><td>"+r[1]+'</td><td><div class="cell" style="grid-template-columns:58px 1fr;min-width:220px"><span class="v">'+(r[2]>0?"+":"−")+Math.abs(r[2]).toFixed(3)+'</span><div class="track"><i class="'+(sig?"ict":"")+'" style="left:'+left.toFixed(1)+"%;width:"+w.toFixed(1)+'%"></i><u style="left:'+z.toFixed(1)+'%;background:var(--ink)"></u></div></div></td><td class="n">'+r[3]+'</td><td class="n">'+(sig?"<strong>"+r[4]+"</strong>":r[4])+"</td></tr>";
+  });
+  document.querySelector("#rq3t tbody").innerHTML=h;
+
+  // Forest plot
+  var D=[
+    ["HumanEval+",[0.119,-0.050,0.287],[-0.002,-0.129,0.125]],
+    ["MBPP+",[0.152,0.077,0.227],[0.023,-0.023,0.069]],
+    ["BigCodeBench",[0.140,0.101,0.179],[0.003,-0.013,0.020]],
+    ["Pooled within benchmarks",[0.141,0.105,0.177],[0.005,-0.010,0.020]]
+  ];
+  var X0=210,X1=640,a=-0.15,b=0.30,top=18,rowH=68,bot=top+rowH*4;
+  function x(v){return X0+(v-a)/(b-a)*(X1-X0);}
+  function fm(v){return (v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(3);}
+  var s='<rect x="'+x(-0.04)+'" y="'+top+'" width="'+(x(0.04)-x(-0.04))+'" height="'+(bot-top)+'" fill="var(--band)"/>';
+  [-0.1,0,0.1,0.2,0.3].forEach(function(t){
+    s+='<line x1="'+x(t)+'" x2="'+x(t)+'" y1="'+top+'" y2="'+bot+'" stroke="'+(t===0?"var(--ink)":"var(--line)")+'" stroke-width="1"/>';
+    s+='<text class="mu" x="'+x(t)+'" y="'+(bot+18)+'" text-anchor="middle">'+(t===0?"0":fm(t).slice(0,4))+"</text>";
+  });
+  s+='<text class="mu" x="'+((X0+X1)/2)+'" y="'+(bot+38)+'" text-anchor="middle">difference in Somers’ D (ICT-Eval minus No-trace)</text>';
+  D.forEach(function(r,i){
+    var y0=top+i*rowH;
+    if(i) s+='<line x1="0" x2="760" y1="'+y0+'" y2="'+y0+'" stroke="var(--line)"/>';
+    s+='<text x="4" y="'+(y0+38)+'" font-weight="600">'+r[0]+"</text>";
+    [[r[1],"var(--muted)",24],[r[2],"var(--trace)",46]].forEach(function(p){
+      var v=p[0], y=y0+p[2], ex=v[1]>0||v[2]<0;
+      s+='<line x1="'+x(v[1])+'" x2="'+x(v[2])+'" y1="'+y+'" y2="'+y+'" stroke="'+p[1]+'" stroke-width="2.5"/>';
+      s+='<circle cx="'+x(v[0])+'" cy="'+y+'" r="5.5" fill="'+(ex?p[1]:"var(--surface)")+'" stroke="'+p[1]+'" stroke-width="2.5"/>';
+      s+='<text x="756" y="'+(y+4)+'" text-anchor="end" fill="'+p[1]+'" style="fill:'+p[1]+'">'+fm(v[0])+"</text>";
+    });
+  });
+  document.getElementById("forest").innerHTML=s;
+})();
+</script>
+</body>
+</html>
